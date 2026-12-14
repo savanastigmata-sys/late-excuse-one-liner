@@ -9,9 +9,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+# Revised for tightness: one accusation, one pivot, twist in the last
+# five words. Courtroom dignity, spent on a single banana.
 EXCUSE = (
     "Sorry I'm late, the self-checkout accused me of stealing a banana, "
-    "so I stayed to clear my name before a machine with no authority."
+    "so I pleaded my case to a machine with no authority."
 )
 
 # Sealed-scorer gate: UTF-8 text of 1 to 160 characters, one sentence.
@@ -26,6 +28,12 @@ def validate(text):
         raise ValueError("excuse must be a single sentence")
     if not text.strip():
         raise ValueError("excuse must not be only white space")
+    # Tightness budget from the judge brief: the funny beat lands once,
+    # in a single clause. Two commas max keeps one pivot, no stacking.
+    if text.count(",") > 2:
+        raise ValueError("excuse stacks clauses; keep a single pivot")
+    if len(text.split()) > 24:
+        raise ValueError("excuse must read in one breath")
     return text
 
 
